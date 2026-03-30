@@ -1,0 +1,72 @@
+<!--pages/analyze/analyze.wxml-->
+<!--变美助手 - 分析结果页-->
+
+<view class="container">
+  <!-- 照片展示 -->
+  <view class="photo-section">
+    <image class="photo" src="{{imagePath}}" mode="aspectFit"></image>
+  </view>
+
+  <!-- 分析中 -->
+  <view class="analyzing" wx:if="{{analyzing}}">
+    <view class="analyzing-icon">🔍</view>
+    <text class="analyzing-text">AI 正在分析你的脸型...</text>
+  </view>
+
+  <!-- 分析结果 -->
+  <view class="result-section" wx:if="{{analyzeResult && !analyzing}}">
+    <view class="result-card">
+      <view class="result-header">
+        <text class="result-title">分析结果</text>
+      </view>
+      
+      <view class="result-info">
+        <view class="info-item">
+          <text class="info-label">脸型</text>
+          <text class="info-value">{{analyzeResult.face_shape}}</text>
+        </view>
+        
+        <view class="info-item" wx:if="{{analyzeResult.gender}}">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{analyzeResult.gender}}</text>
+        </view>
+        
+        <view class="info-item" wx:if="{{analyzeResult.age}}">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{analyzeResult.age}} 岁</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 适合的发型 -->
+    <view class="styles-section">
+      <view class="styles-header">
+        <text class="styles-title">适合你的发型</text>
+        <text class="styles-hint">点击选择</text>
+      </view>
+      
+      <view class="styles-list">
+        <view 
+          class="style-item {{selectedStyle.name === item.name ? 'selected' : ''}}" 
+          wx:for="{{suitableStyles}}" 
+          wx:key="name"
+          data-index="{{index}}"
+          bindtap="selectStyle"
+        >
+          <text class="style-icon">{{item.icon}}</text>
+          <view class="style-info">
+            <text class="style-name">{{item.name}}</text>
+            <text class="style-desc">{{item.description}}</text>
+          </view>
+          <text class="style-check" wx:if="{{selectedStyle.name === item.name}}">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-secondary" bindtap="rechoosePhoto">重新选择</button>
+      <button class="btn-primary" bindtap="startGenerate">开始变美</button>
+    </view>
+  </view>
+</view>

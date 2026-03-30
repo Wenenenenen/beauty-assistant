@@ -1,0 +1,88 @@
+<!--pages/index/index.wxml-->
+<!--变美助手 - 首页-->
+
+<view class="container">
+  <!-- 头部横幅 -->
+  <view class="banner">
+    <view class="banner-content">
+      <text class="banner-title">让你变美变帅</text>
+      <text class="banner-subtitle">简单推荐，眼前一亮</text>
+    </view>
+  </view>
+
+  <!-- 上传照片入口 -->
+  <view class="upload-section">
+    <view class="upload-card" bindtap="choosePhoto">
+      <view class="upload-icon">📷</view>
+      <text class="upload-text">上传照片，AI帮你变美</text>
+      <text class="upload-hint">支持相册选择或拍照</text>
+    </view>
+    
+    <view class="upload-buttons">
+      <view class="upload-btn" bindtap="choosePhoto">
+        <text class="btn-icon">🖼️</text>
+        <text class="btn-text">相册选择</text>
+      </view>
+      <view class="upload-btn" bindtap="takePhoto">
+        <text class="btn-icon">📸</text>
+        <text class="btn-text">拍照</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发型推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门发型</text>
+    </view>
+    
+    <scroll-view class="template-scroll" scroll-x>
+      <view class="template-list">
+        <view 
+          class="template-item" 
+          wx:for="{{hairstyleTemplates}}" 
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="selectTemplate"
+        >
+          <view class="template-icon">{{item.icon}}</view>
+          <text class="template-name">{{item.name}}</text>
+          <text class="template-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐博主 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">推荐博主</text>
+      <text class="section-more" bindtap="viewMoreBloggers">查看更多 ›</text>
+    </view>
+    
+    <view class="blogger-list">
+      <view 
+        class="blogger-item" 
+        wx:for="{{bloggers}}" 
+        wx:key="id"
+        data-id="{{item.id}"
+        bindtap="viewBlogger"
+      >
+        <image class="blogger-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="blogger-info">
+          <text class="blogger-name">{{item.nickname}}</text>
+          <text class="blogger-followers">{{item.followers}} 粉丝</text>
+          <view class="blogger-tags">
+            <text class="tag" wx:for="{{item.style_tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

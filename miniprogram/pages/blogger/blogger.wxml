@@ -1,0 +1,58 @@
+<!--pages/blogger/blogger.wxml-->
+<view class="container">
+  <!-- 筛选 -->
+  <view class="filter-section">
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-list">
+        <view 
+          class="filter-item {{activeCategory === item ? 'active' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="*this"
+          data-category="{{item}}"
+          bindtap="selectCategory"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+    
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-list">
+        <view 
+          class="filter-item {{activeStyle === item ? 'active' : ''}}" 
+          wx:for="{{styles}}" 
+          wx:key="*this"
+          data-style="{{item}}"
+          bindtap="selectStyle"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 博主列表 -->
+  <view class="blogger-grid">
+    <view 
+      class="blogger-card" 
+      wx:for="{{bloggers}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="viewBlogger"
+    >
+      <image class="blogger-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <view class="blogger-info">
+        <text class="blogger-name">{{item.nickname}}</text>
+        <text class="blogger-followers">{{item.followers}} 粉丝</text>
+        <view class="blogger-tags">
+          <text class="tag" wx:for="{{item.style_tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="no-more" wx:if="{{!hasMore && bloggers.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>

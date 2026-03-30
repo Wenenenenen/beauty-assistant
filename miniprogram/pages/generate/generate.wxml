@@ -1,0 +1,77 @@
+<!--pages/generate/generate.wxml-->
+<!--变美助手 - 生成效果页-->
+
+<view class="container">
+  <!-- 生成进度 -->
+  <view class="progress-section" wx:if="{{generating}}">
+    <view class="progress-card">
+      <view class="progress-icon">✨</view>
+      <text class="progress-text">{{progressText}}</text>
+      <progress class="progress-bar" percent="{{progress}}" stroke-width="8" activeColor="#FF6B9D" backgroundColor="#F5F5F5" />
+    </view>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{resultImage}}">
+    <!-- 对比图 -->
+    <view class="compare-section">
+      <view class="compare-item">
+        <image class="compare-image" src="{{imagePath}}" mode="aspectFit"></image>
+        <text class="compare-label">原图</text>
+      </view>
+      
+      <view class="compare-arrow">→</view>
+      
+      <view class="compare-item">
+        <image class="compare-image" src="{{resultImage}}" mode="aspectFit"></image>
+        <text class="compare-label">效果图</text>
+      </view>
+    </view>
+
+    <!-- 发型信息 -->
+    <view class="style-info">
+      <text class="style-name">{{style}}</text>
+      <text class="style-hint">AI 为你生成的发型效果</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-secondary" bindtap="regenerate">
+        <text class="btn-icon-text">🔄 重新生成</text>
+      </button>
+      <button class="btn-primary" bindtap="saveImage">
+        <text class="btn-icon-text">💾 保存图片</text>
+      </button>
+    </view>
+
+    <!-- 推荐博主 -->
+    <view class="bloggers-section" wx:if="{{bloggers.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">相似风格博主</text>
+      </view>
+      
+      <scroll-view class="blogger-scroll" scroll-x>
+        <view class="blogger-list">
+          <view 
+            class="blogger-item" 
+            wx:for="{{bloggers}}" 
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="viewBlogger"
+          >
+            <image class="blogger-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <text class="blogger-name">{{item.nickname}}</text>
+            <text class="blogger-followers">{{item.followers}} 粉丝</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-section" wx:if="{{!generating && !resultImage}}">
+    <view class="error-icon">😕</view>
+    <text class="error-text">生成失败，请重试</text>
+    <button class="btn-primary" bindtap="regenerate">重新生成</button>
+  </view>
+</view>

@@ -1,0 +1,213 @@
+/* pages/index/index.wxss */
+/* 变美助手 - 首页样式 */
+
+.container {
+  padding: 0;
+  padding-bottom: 30rpx;
+}
+
+/* 头部横幅 */
+.banner {
+  background: linear-gradient(135deg, #FF6B9D, #E91E63);
+  padding: 60rpx 30rpx;
+  color: #FFFFFF;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.banner-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.banner-subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+/* 上传照片入口 */
+.upload-section {
+  padding: 30rpx;
+}
+
+.upload-card {
+  background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+  border-radius: 24rpx;
+  padding: 50rpx 30rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.upload-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  display: block;
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.upload-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.upload-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.upload-btn {
+  flex: 1;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-icon {
+  display: block;
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.btn-text {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 区块 */
+.section {
+  padding: 0 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #FF6B9D;
+}
+
+/* 发型模板 */
+.template-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.template-list {
+  display: inline-flex;
+  gap: 20rpx;
+  padding-bottom: 10rpx;
+}
+
+.template-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.template-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.template-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.template-desc {
+  font-size: 22rpx;
+  color: #999999;
+  text-align: center;
+  white-space: normal;
+}
+
+/* 博主列表 */
+.blogger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.blogger-item {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.blogger-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.blogger-info {
+  flex: 1;
+}
+
+.blogger-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.blogger-followers {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 10rpx;
+}
+
+.blogger-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx;
+  color: #999999;
+}

@@ -1,0 +1,180 @@
+/* pages/analyze/analyze.wxss */
+/* 变美助手 - 分析结果页样式 */
+
+.container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+/* 照片展示 */
+.photo-section {
+  background-color: #FFFFFF;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.photo {
+  width: 100%;
+  max-height: 500rpx;
+  border-radius: 16rpx;
+}
+
+/* 分析中 */
+.analyzing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx;
+}
+
+.analyzing-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.analyzing-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+/* 分析结果 */
+.result-section {
+  padding: 30rpx;
+}
+
+.result-card {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.result-header {
+  margin-bottom: 20rpx;
+}
+
+.result-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.result-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 150rpx;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 10rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF6B9D;
+}
+
+/* 适合的发型 */
+.styles-section {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.styles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.styles-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.styles-hint {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.styles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.style-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.style-item.selected {
+  background-color: #FFF0F5;
+  border-color: #FF6B9D;
+}
+
+.style-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.style-info {
+  flex: 1;
+}
+
+.style-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.style-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.style-check {
+  font-size: 36rpx;
+  color: #FF6B9D;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-buttons button {
+  flex: 1;
+}
